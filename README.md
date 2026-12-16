@@ -42,11 +42,12 @@ Three-layer stack built on pure `keras.ops`:
 ## Development
 
 ```bash
-make install      # Install all dependency groups
-make test         # Run tests
-make lint         # Lint with ruff
-make format       # Format with ruff
-make typecheck    # Type check with ty
+uv run poe install     # Install all dependency groups and the pre-commit hooks
+uv run poe test        # Run the unit tests
+uv run poe lint        # Lint with ruff
+uv run poe format      # Format with ruff
+uv run poe typecheck   # Type check with ty
+uv run poe docs        # Build the docs site
 ```
 
 ## License

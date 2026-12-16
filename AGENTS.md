@@ -75,16 +75,16 @@ For multi-step tasks, state a brief plan:
 
 **All agents must** verify that every one of the following passes before creating a commit or reporting progress. No exceptions.
 
-1. **Tests** – `uv run pytest -q` (or `make test`) must have 0 failures.
-2. **Lint** – `uv run --group lint ruff check .` (or `make lint`) must report no issues.
+1. **Tests** – `uv run poe test` (the unit tier) and `uv run poe test-docs` must have 0 failures; run `uv run poe test-extended` too when your change touches code the slow and integration tiers cover.
+2. **Lint** – `uv run --group lint ruff check .` (or `uv run poe lint`) must report no issues.
 3. **Format** – `uv run --group lint ruff format --check .` must report no files to reformat.
-4. **Type checks** – `uv run --group typecheck ty check src/fairkl` (or `make typecheck`) must report no errors in changed files.
+4. **Type checks** – `uv run --group typecheck ty check src/fairkl scripts` (or `uv run poe typecheck`) must report no errors in changed files.
 
 > **Common pitfall**: Running `ruff check src/fairkl/` instead of `ruff check .` misses lint errors in `tests/` and `scripts/`. CI runs `ruff check .` on the entire repo — always use `.` (repo root), not a subdirectory.
 
 ## Development Environment
 
-**IMPORTANT**: Always use `uv run` when running Python tools or scripts (e.g., `pytest`, `python`, `ruff`, `ty`, `mkdocs`, `pre-commit`) so they run in the project environment. You do **not** need `uv run` for non-Python shell commands (e.g., `git`, `ls`, `cat`). Do NOT use the system Python directly.
+**IMPORTANT**: Always use `uv run` when running Python tools or scripts (e.g., `pytest`, `python`, `ruff`, `ty`, `zensical`, `pre-commit`) so they run in the project environment. You do **not** need `uv run` for non-Python shell commands (e.g., `git`, `ls`, `cat`). Do NOT use the system Python directly.
 
 ## Pull Request Descriptions
 
@@ -147,16 +147,16 @@ Plans and design documents go in `.plans/` (gitignored, never committed). If a p
 
 ## Documentation
 
-This repo uses **MkDocs + Material + mkdocstrings + mkdocs-jupyter** for documentation.
+The docs are built by **two tools** and deployed as one site: **mystmd** (prose, notebooks) and **Zensical + mkdocstrings** (API reference, mounted at `/reference/`). See `docs/README.md`.
 
-- **Build locally**: `make docs-serve` (or `uv run --group docs mkdocs serve`)
-- **Build static site**: `make docs` (or `uv run --group docs mkdocs build`)
-- **Deploy to GitHub Pages**: `make docs-deploy` (or `uv run --group docs mkdocs gh-deploy --force`)
-- **Auto-deploy**: the `pages.yml` workflow deploys automatically on every push to `main`
+- **Build everything and verify every link**: `uv run poe docs` (or `uv run python scripts/build_docs.py`); needs mystmd (`npm install -g mystmd`)
+- **API reference only**: `uv run poe docs-api` (or `uv run --group docs zensical build --strict`)
+- **Serve locally**: `uv run poe docs-serve`
+- **Deploy to GitHub Pages**: the `pages.yml` workflow deploys automatically on every push to `main`
 
 When writing docstrings, use **Google style** (enforced by `mkdocstrings` config).
 
-Notebooks in `docs/` may be stored as `.ipynb` files or as `jupytext`-paired `.py` files.
+Notebooks live in `docs/notebooks/` as a jupytext `.py` file and its executed `.ipynb`; MyST renders the `.ipynb` with the outputs saved in it.
 
 ## Commit Messages
 

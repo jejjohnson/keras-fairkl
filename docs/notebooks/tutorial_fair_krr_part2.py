@@ -326,4 +326,4 @@ plt.show()
 #
 # ---
 #
-# **Next**: [Part 3](tutorial_fair_krr_part3.py) explores the full `fairkl` API and Keras integration (losses, metrics, kernel layers).
+# **Next**: [Part 3](tutorial_fair_krr_part3.ipynb) explores the full `fairkl` API and Keras integration (losses, metrics, kernel layers).

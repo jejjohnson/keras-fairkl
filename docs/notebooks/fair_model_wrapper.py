@@ -245,7 +245,7 @@ print(f"HSIC-penalised MLP  |  test MSE = {mse_h:.3f}  |  CKA(yhat, q) = {cka_h:
 #
 # Random search fixes this cheaply. We define a `keras_tuner.HyperModel` that samples $\mu$, the two CKA bandwidths `sigma_f` and `sigma_q`, and the Adam learning rate. Twenty trials is enough to see the shape of the trade-off surface on this toy problem; on a real dataset you might want hundreds.
 #
-# This closely mirrors the pattern in [`tutorial_fair_krr_part4.py`](tutorial_fair_krr_part4.py) — the same idea, applied to an arbitrary Keras network rather than kernel ridge regression.
+# This closely mirrors the pattern in [`tutorial_fair_krr_part4.py`](tutorial_fair_krr_part4.ipynb) — the same idea, applied to an arbitrary Keras network rather than kernel ridge regression.
 
 
 # %%

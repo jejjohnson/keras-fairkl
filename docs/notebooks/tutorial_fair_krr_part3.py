@@ -439,4 +439,4 @@ plt.show()
 #
 # ---
 #
-# **Next**: [Part 4](tutorial_fair_krr_part4.py) uses Keras Tuner for automated hyperparameter sweeps over the full search space.
+# **Next**: [Part 4](tutorial_fair_krr_part4.ipynb) uses Keras Tuner for automated hyperparameter sweeps over the full search space.

@@ -9,13 +9,15 @@ Fairness-constrained kernel learning for Keras 3. HSIC/MMD penalties, exact and 
 ## Common Commands
 
 ```bash
-make install              # Install all deps (uv sync --all-groups) + pre-commit hooks
-make test                 # Run tests: uv run pytest -v
-make format               # Auto-fix: ruff format . && ruff check --fix .
-make lint                 # Lint code: ruff check .
-make typecheck            # Type check: ty check src/fairkl
-make precommit            # Run pre-commit on all files
-make docs-serve           # Local docs server
+uv run poe install        # Install all deps (uv sync --all-groups) + pre-commit hooks
+uv run poe test           # Run the unit tests (what a pull request runs)
+uv run poe test-all       # Run every tier of tests
+uv run poe format         # Auto-fix: ruff format . && ruff check --fix .
+uv run poe lint           # Lint code: ruff check .
+uv run poe typecheck      # Type check: ty check src/fairkl scripts
+uv run poe precommit      # Run pre-commit on all files
+uv run poe docs           # Build the site (MyST + Zensical) and check its links
+uv run poe docs-serve     # Build it, then serve it at :8000
 ```
 
 ### Running a single test
@@ -27,10 +29,10 @@ uv run pytest tests/test_example.py::TestClass::test_method -v
 ### Pre-commit checklist (all four must pass)
 
 ```bash
-uv run pytest -v                              # Tests
+uv run poe test                               # Tests
 uv run --group lint ruff check .              # Lint — ENTIRE repo, not just src/fairkl/
 uv run --group lint ruff format --check .     # Format — ENTIRE repo
-uv run --group typecheck ty check src/fairkl  # Typecheck — package only
+uv run --group typecheck ty check src/fairkl scripts  # Typecheck
 ```
 
 **Critical**: Always lint/format with `.` (repo root), not `src/fairkl/`. CI runs `ruff check .` which includes `tests/` and `scripts/`.
@@ -47,7 +49,7 @@ All implementation lives in `src/fairkl/`. The public API is re-exported through
 |------|---------|
 | `src/fairkl/` | Main package source code |
 | `tests/` | Test suite |
-| `docs/` | Documentation (MkDocs) |
+| `docs/` | Documentation (MyST prose and notebooks, Zensical API reference) |
 | `notebooks/` | Jupyter notebooks |
 | `scripts/` | Example scripts |
 
@@ -58,7 +60,7 @@ Example notebooks live in `docs/notebooks/` as jupytext percent-format `.py` fil
 1. Write the `.py` source (jupytext percent format)
 2. Execute locally via `jupytext --to notebook --execute foo.py -o foo.ipynb`
 3. Commit both the `.py` source and the executed `.ipynb` (which contains inline figure outputs)
-4. `mkdocs-jupyter` renders the pre-executed `.ipynb` with `execute: false`
+4. MyST renders the pre-executed `.ipynb` with its saved outputs; list it in `docs/myst.yml`
 
 Figures render inline via `plt.show()` — do **not** use `savefig` or commit separate PNG files. The `.ipynb` cell outputs are the single source of rendered figures.
 

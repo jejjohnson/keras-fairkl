@@ -336,9 +336,9 @@ plt.show()
 #
 # | Part | Focus | Method | Pareto source |
 # |------|-------|--------|---------------|
-# | [Part 1](tutorial_fair_krr_part1.py) | Math & primitives | Manual KRR from `keras.ops` | Training metrics, $\mu$ sweep |
-# | [Part 2](tutorial_fair_krr_part2.py) | Scikit-learn & CV | `FairKernelRidgeCV` wrapper | Cross-validated metrics |
-# | [Part 3](tutorial_fair_krr_part3.py) | fairkl API & Keras | `FairKernelRidge` model | Training metrics, $\mu$ sweep |
+# | [Part 1](tutorial_fair_krr_part1.ipynb) | Math & primitives | Manual KRR from `keras.ops` | Training metrics, $\mu$ sweep |
+# | [Part 2](tutorial_fair_krr_part2.ipynb) | Scikit-learn & CV | `FairKernelRidgeCV` wrapper | Cross-validated metrics |
+# | [Part 3](tutorial_fair_krr_part3.ipynb) | fairkl API & Keras | `FairKernelRidge` model | Training metrics, $\mu$ sweep |
 # | **Part 4** | **Automated search** | **Keras Tuner (30 random trials)** | **Multi-HP Pareto from all trials** |
 #
 # The progression mirrors real-world practice: understand the math (Part 1), prototype with familiar tools (Part 2), adopt the production API (Part 3), and automate the search (Part 4).  Each step trades manual control for automation, ultimately letting the search algorithm explore the 6D space more efficiently than any human could by hand.

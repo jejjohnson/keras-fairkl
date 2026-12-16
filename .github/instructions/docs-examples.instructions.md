@@ -6,9 +6,9 @@ applyTo: "docs/**/*.py,docs/**/*.md,notebooks/**/*.py"
 
 ## Overview
 
-Example notebooks live in `docs/notebooks/` as **jupytext percent-format `.py` files**. They are the single source of truth for all code. Pre-executed `.ipynb` files (with inline figure outputs) are committed alongside them and rendered by mkdocs.
+Example notebooks live in `docs/notebooks/` as **jupytext percent-format `.py` files**. They are the single source of truth for all code. Pre-executed `.ipynb` files (with inline figure outputs) are committed alongside them and rendered by MyST.
 
-**Execution model**: `mkdocs-jupyter` renders notebooks with `execute: false`. Authors run notebooks locally via `jupytext --to notebook --execute`, producing `.ipynb` files with inline outputs. Both `.py` and `.ipynb` are committed.
+**Execution model**: MyST renders the outputs saved in the notebook and never runs it. Authors run notebooks locally via `jupytext --to notebook --execute`, producing `.ipynb` files with inline outputs. Both `.py` and `.ipynb` are committed.
 
 ## Directory Layout
 
@@ -28,7 +28,7 @@ docs/
 1. Write the `.py` source (jupytext percent format)
 2. Execute locally: `jupytext --to notebook --execute foo.py -o foo.ipynb`
 3. Commit both the `.py` source and the executed `.ipynb`
-4. `mkdocs-jupyter` renders the pre-executed `.ipynb` with `execute: false`
+4. List the `.ipynb` in `docs/myst.yml`
 
 Figures render inline via `plt.show()`. Do **not** use `savefig` or commit separate PNG files. The `.ipynb` cell outputs are the single source of rendered figures.
 
@@ -117,14 +117,16 @@ for name, stats in results.items():
 
 The code cell output in the `.ipynb` is the rendered table.
 
-## mkdocs.yml Nav
+## Table of contents
 
-Point nav entries to `.ipynb` files (not `.py`):
+List the `.ipynb` file (not the `.py`) in `docs/myst.yml`:
 
 ```yaml
-nav:
-  - Examples:
-      - Demo: notebooks/demo_foo.ipynb
+toc:
+  - title: Examples
+    children:
+      - file: notebooks/demo_foo.ipynb
+        title: Demo
 ```
 
 ## Checklist for New Notebooks
@@ -134,5 +136,5 @@ nav:
 - [ ] Every figure uses `plt.show()` (no `savefig`)
 - [ ] No `IMG_DIR` or `Path(__file__)` setup
 - [ ] No markdown image embed cells (`![](...)`)
-- [ ] Notebook listed in `mkdocs.yml` nav (pointing to `.ipynb`)
+- [ ] Notebook listed in the `toc` of `docs/myst.yml` (the `.ipynb`)
 - [ ] Both `.py` and executed `.ipynb` committed

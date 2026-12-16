@@ -7,18 +7,20 @@
 - **CLI Framework**: cyclopts
 - **Layout**: `src/` layout (`src/fairkl/`)
 - **Testing**: pytest
-- **Docs**: MkDocs + Material + mkdocstrings + mkdocs-jupyter
+- **Docs**: MyST (prose, notebooks) and Zensical + mkdocstrings (API reference)
 
 ## Build & Test Commands
 
 ```bash
-make install     # Install all dependencies (uv sync --all-groups)
-make test        # Run tests (uv run pytest -v)
-make lint        # Lint code (ruff check)
-make format      # Format code (ruff format + ruff check --fix)
-make typecheck   # Type check (ty check)
-make precommit   # Run pre-commit on all files
-make docs-serve  # Serve docs locally
+uv run poe install        # Install all deps (uv sync --all-groups) + pre-commit hooks
+uv run poe test           # Run the unit tests (what a pull request runs)
+uv run poe test-all       # Run every tier of tests
+uv run poe format         # Auto-fix: ruff format . && ruff check --fix .
+uv run poe lint           # Lint code: ruff check .
+uv run poe typecheck      # Type check: ty check src/fairkl scripts
+uv run poe precommit      # Run pre-commit on all files
+uv run poe docs           # Build the site (MyST + Zensical) and check its links
+uv run poe docs-serve     # Build it, then serve it at :8000
 ```
 
 ## Before Every Commit — Mandatory Checklist
@@ -27,7 +29,7 @@ make docs-serve  # Serve docs locally
 
 ```bash
 # 1. Tests — zero failures required
-uv run pytest -v
+uv run poe test
 
 # 2. Lint — run on the ENTIRE repo (includes tests/ and scripts/)
 uv run --group lint ruff check .
@@ -35,8 +37,8 @@ uv run --group lint ruff check .
 # 3. Format check — run on the ENTIRE repo
 uv run --group lint ruff format --check .
 
-# 4. Type check — on the package only
-uv run --group typecheck ty check src/fairkl
+# 4. Type check — the package and scripts/
+uv run --group typecheck ty check src/fairkl scripts
 ```
 
 > **Common pitfall**: Running `ruff check src/fairkl/` instead of `ruff check .` misses import-sorting errors in `tests/` and `scripts/`. The CI workflow runs `ruff check .`. Always use `.` (repo root), not a subdirectory.
@@ -47,7 +49,7 @@ uv run --group typecheck ty check src/fairkl
 |------|---------|
 | `src/fairkl/` | Main package source code |
 | `tests/` | Test suite |
-| `docs/` | Documentation (MkDocs) |
+| `docs/` | Documentation (MyST and Zensical) |
 | `notebooks/` | Jupyter notebooks |
 | `scripts/` | Example scripts |
 
@@ -69,7 +71,7 @@ Bad: "You should add validation here"
 Good: "Add validation here. Proposed implementation:"
 ```python
 if value < 0:
-    raise ValueError('Value must be non-negative')
+    raise ValueError("Value must be non-negative")
 ```
 
 ### Simplicity First

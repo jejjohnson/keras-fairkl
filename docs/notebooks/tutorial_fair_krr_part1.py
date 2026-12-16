@@ -427,4 +427,4 @@ plt.show()
 #
 # ---
 #
-# **Next**: [Part 2](tutorial_fair_krr_part2.py) wraps the model with scikit-learn for cross-validated hyperparameter selection.
+# **Next**: [Part 2](tutorial_fair_krr_part2.ipynb) wraps the model with scikit-learn for cross-validated hyperparameter selection.
