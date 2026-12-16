@@ -97,8 +97,10 @@ venv.bak/
 # Rope project settings
 .ropeproject
 
-# mkdocs documentation
+# built documentation
 /site
+/public
+/ci-reports
 
 # mypy
 .mypy_cache/

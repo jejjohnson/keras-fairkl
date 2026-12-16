@@ -22,6 +22,6 @@ import fairkl
 
 ## Links
 
-- [API Reference](api/reference.md)
-- [Changelog](CHANGELOG.md)
+- [API reference](https://jejjohnson.github.io/keras-fairkl/reference/)
+- [Changelog](changelog.md)
 - [GitHub](https://github.com/jejjohnson/keras-fairkl)

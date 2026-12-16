@@ -1,17 +1,38 @@
-site_name: fairkl
-site_description: Fairness-constrained kernel learning for Keras 3.
+# ---------------------------------------------------------------------------
+# Zensical builds ONLY the API reference from this file (it reads mkdocs.yml as is), which is deployed as the `/reference/`
+# subtree of the MyST site. Prose, guides, and notebooks are built by mystmd
+# from `docs/myst.yml`. See `docs/README.md` for the split and the rationale.
+#
+# mkdocstrings publishes a Sphinx-compatible `objects.inv` into `site/`, and
+# that inventory is what lets the MyST prose cross-reference into these pages.
+# ---------------------------------------------------------------------------
+site_name: fairkl API reference
+site_description: API reference for fairkl, fairness-constrained kernel learning for Keras 3.
 site_author: J. Emmanuel Johnson
 repo_url: https://github.com/jejjohnson/keras-fairkl
 repo_name: jejjohnson/keras-fairkl
 
+docs_dir: docs/api
+site_dir: site
+
+# The guide pages live in the MyST half of the site, so links to them point
+# outside `docs_dir` by design. The assembled-site link checker in
+# `scripts/build_docs.py` validates them instead — across both halves, which
+# neither tool can do on its own.
+validation:
+  links:
+    unrecognized_links: ignore
+    absolute_links: ignore
+
 theme:
   name: material
+  # Zensical's Material-compatible look; `modern` is its newer default.
+  variant: classic
   features:
-    - navigation.tabs
     - navigation.sections
     - navigation.top
     - content.code.copy
-    - content.code.annotate
+    - toc.follow
   palette:
     - scheme: default
       primary: indigo
@@ -34,31 +55,27 @@ plugins:
           paths: [src]
           options:
             docstring_style: google
+            docstring_section_style: table
             show_source: true
             show_root_heading: true
-  - mkdocs-jupyter:
-      execute: false
-      ignore_h1_titles: true
-      include: ["*.ipynb"]
+            show_root_full_path: false
+            show_symbol_type_heading: true
+            show_symbol_type_toc: true
+            show_signature_annotations: true
+            signature_crossrefs: true
+            separate_signature: true
+            members_order: source
+            merge_init_into_class: true
+            heading_level: 3
+            filters: ["!^_"]
 
 nav:
-  - Home: index.md
-  - Tutorials:
-      - "Part 1 — Primitives & Fair Objective": notebooks/tutorial_fair_krr_part1.ipynb
-      - "Part 2 — Scikit-learn & Cross-Validation": notebooks/tutorial_fair_krr_part2.ipynb
-      - "Part 3 — fairkl API & Keras": notebooks/tutorial_fair_krr_part3.ipynb
-      - "Part 4 — Keras Tuner": notebooks/tutorial_fair_krr_part4.ipynb
-  - Examples:
-      - Kernel Primitives: notebooks/primitives.ipynb
-      - FairKernelRidge: notebooks/fair_kernel_ridge.ipynb
-      - FairLinear: notebooks/fair_linear.ipynb
-      - FairPCA: notebooks/fair_pca.ipynb
-      - FairKernelPCA: notebooks/fair_kernel_pca.ipynb
-      - FairModelWrapper: notebooks/fair_model_wrapper.ipynb
-      - "Adult Census — real-world fair learning": notebooks/fair_adult_census.ipynb
-      - HSIC vs CKA: notebooks/hsic_vs_cka.ipynb
-  - API Reference: api/reference.md
-  - Changelog: CHANGELOG.md
+  - Overview: index.md
+  - Kernels: kernels.md
+  - Metrics and penalties: metrics.md
+  - Operations: ops.md
+  - Models: models.md
+  - Integrations: integrations.md
 
 markdown_extensions:
   - admonition
@@ -66,12 +83,16 @@ markdown_extensions:
       generic: true
   - pymdownx.highlight:
       anchor_linenums: true
-  - pymdownx.superfences
-  - pymdownx.tabbed:
-      alternate_style: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.details
   - attr_list
   - md_in_html
+  - tables
   - toc:
       permalink: true
 
